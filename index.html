@@ -35,24 +35,24 @@
       inset: -20vh 0 0;
       pointer-events: none;
       overflow: hidden;
-      opacity: .36;
+      opacity: .10;
     }
 
     .drop {
       position: absolute;
       top: -15vh;
       width: 1px;
-      height: 11vh;
+      height: 8vh;
       background: linear-gradient(
         transparent,
-        rgba(190, 205, 220, .5)
+        rgba(190, 205, 220, .3)
       );
       animation: fall linear infinite;
     }
 
     @keyframes fall {
       to {
-        transform: translate3d(-5vw, 130vh, 0);
+        transform: translate3d(-3vw, 130vh, 0);
       }
     }
 
@@ -67,30 +67,30 @@
     h1 {
       margin: 0 auto;
       max-width: 600px;
-      font-size: clamp(14px, 2vw, 19px);
-      line-height: 1.6;
+      font-size: clamp(12px, 1.5vw, 15px);
+      line-height: 1.7;
       font-weight: 400;
       letter-spacing: .01em;
     }
 
     button {
-      margin-top: 32px;
-      width: 38px;
-      height: 38px;
+      margin-top: 30px;
+      width: 36px;
+      height: 36px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      border: 1px solid rgba(255,255,255,.25);
+      border: 1px solid rgba(255,255,255,.18);
       border-radius: 50%;
       background: transparent;
-      color: rgba(255,255,255,.75);
-      font-size: 13px;
+      color: rgba(255,255,255,.55);
+      font-size: 12px;
       cursor: pointer;
-      transition: .25s;
+      transition: .3s;
     }
 
     button:hover {
-      border-color: rgba(255,255,255,.7);
+      border-color: rgba(255,255,255,.5);
       color: white;
     }
 
@@ -111,12 +111,12 @@
       }
 
       h1 {
-        max-width: 320px;
-        font-size: 14px;
+        max-width: 300px;
+        font-size: 12px;
       }
 
       button {
-        margin-top: 28px;
+        margin-top: 26px;
       }
     }
   </style>
@@ -137,25 +137,25 @@
   <audio id="song" src="agua-viva.mp3" loop preload="auto"></audio>
 
   <script>
-    // Criar a chuva animada
+    // Chuva bem discreta
     const rain = document.getElementById("rain");
 
-    for (let i = 0; i < 48; i++) {
+    for (let i = 0; i < 28; i++) {
       const drop = document.createElement("span");
 
       drop.className = "drop";
       drop.style.left = Math.random() * 100 + "vw";
       drop.style.animationDuration =
-        (1.1 + Math.random() * 1.5) + "s";
+        (2.5 + Math.random() * 3) + "s";
       drop.style.animationDelay =
-        (-Math.random() * 3) + "s";
+        (-Math.random() * 5) + "s";
       drop.style.opacity =
-        (0.18 + Math.random() * 0.5).toString();
+        (0.15 + Math.random() * 0.25).toString();
 
       rain.appendChild(drop);
     }
 
-    // Controle da música
+    // Música
     const song = document.getElementById("song");
     const button = document.getElementById("playButton");
 
