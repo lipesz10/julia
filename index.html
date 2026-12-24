@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#000000">
+
   <title></title>
 
   <style>
@@ -13,9 +14,9 @@
     }
 
     html, body {
+      margin: 0;
       width: 100%;
       min-height: 100%;
-      margin: 0;
       background: #000;
       color: #f3f3f3;
       font-family: Georgia, "Times New Roman", serif;
@@ -23,52 +24,58 @@
 
     body {
       min-height: 100svh;
-      overflow: hidden;
       display: grid;
       place-items: center;
-      padding: 24px;
+      overflow: hidden;
       position: relative;
+      padding: 24px;
     }
 
-    .rain {
+    /* Camada da chuva */
+    #rain {
       position: fixed;
       inset: 0;
-      pointer-events: none;
       overflow: hidden;
-      opacity: 1;
+      pointer-events: none;
+      z-index: 0;
     }
 
     .drop {
       position: absolute;
-      top: -15vh;
+      top: -100px;
       width: 1px;
-      height: 7vh;
+      height: 65px;
       background: linear-gradient(
+        to bottom,
         transparent,
-        rgba(190, 205, 220, .32),
-        transparent
+        rgba(190, 205, 220, 0.48)
       );
-      animation: fall linear infinite;
+      animation: rainfall linear infinite;
+      will-change: transform;
     }
 
-    @keyframes fall {
+    @keyframes rainfall {
+      from {
+        transform: translateY(-100px);
+      }
+
       to {
-        transform: translate3d(-2vw, 120vh, 0);
+        transform: translateY(115vh);
       }
     }
 
     main {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       width: 100%;
       text-align: center;
       animation: appear 2.2s ease both;
     }
 
     h1 {
-      margin: 0 auto;
       max-width: 600px;
-      font-size: clamp(10px, 1.1vw, 12px);
+      margin: 0 auto;
+      font-size: 11px;
       line-height: 1.8;
       font-weight: 400;
       letter-spacing: .01em;
@@ -81,17 +88,17 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      border: 1px solid rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.18);
       border-radius: 50%;
       background: transparent;
-      color: rgba(255,255,255,.55);
+      color: rgba(255,255,255,.65);
       font-size: 11px;
       cursor: pointer;
       transition: .3s;
     }
 
     button:hover {
-      border-color: rgba(255,255,255,.4);
+      border-color: rgba(255,255,255,.5);
       color: white;
     }
 
@@ -107,17 +114,9 @@
     }
 
     @media (max-width: 480px) {
-      body {
-        padding: 24px;
-      }
-
       h1 {
         max-width: 300px;
         font-size: 10px;
-      }
-
-      button {
-        margin-top: 24px;
       }
     }
   </style>
@@ -125,12 +124,14 @@
 
 <body>
 
-  <div class="rain" id="rain" aria-hidden="true"></div>
+  <div id="rain"></div>
 
   <main>
-    <h1>Você foi o capítulo mais bonito da minha vida, mas podia ter sido o livro todo.</h1>
+    <h1>
+      Você foi o capítulo mais bonito da minha vida, mas podia ter sido o livro todo.
+    </h1>
 
-    <button id="playButton" type="button" aria-label="Tocar música">
+    <button id="playButton" aria-label="Tocar música">
       ▶
     </button>
   </main>
@@ -138,25 +139,25 @@
   <audio id="song" src="agua-viva.mp3" loop preload="auto"></audio>
 
   <script>
-    // Chuva suave, mas visível
+    // Gerar gotas de chuva
     const rain = document.getElementById("rain");
 
-    for (let i = 0; i < 38; i++) {
+    for (let i = 0; i < 65; i++) {
       const drop = document.createElement("span");
 
       drop.className = "drop";
-      drop.style.left = Math.random() * 100 + "vw";
-      drop.style.animationDuration =
-        (2.5 + Math.random() * 3) + "s";
-      drop.style.animationDelay =
-        (-Math.random() * 5) + "s";
-      drop.style.opacity =
-        (0.35 + Math.random() * 0.4).toString();
+
+      drop.style.left = Math.random() * 100 + "%";
+
+      const duration = 2.5 + Math.random() * 3;
+
+      drop.style.animationDuration = duration + "s";
+      drop.style.animationDelay = -(Math.random() * duration) + "s";
 
       rain.appendChild(drop);
     }
 
-    // Controle da música
+    // Música
     const song = document.getElementById("song");
     const button = document.getElementById("playButton");
 
