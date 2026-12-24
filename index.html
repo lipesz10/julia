@@ -26,7 +26,7 @@
       overflow: hidden;
       display: grid;
       place-items: center;
-      padding: 28px;
+      padding: 24px;
       position: relative;
     }
 
@@ -65,30 +65,33 @@
     }
 
     h1 {
-      margin: 0;
-      font-size: clamp(1.65rem, 5.5vw, 3.2rem);
-      line-height: 1.35;
+      margin: 0 auto;
+      max-width: 600px;
+      font-size: clamp(14px, 2vw, 19px);
+      line-height: 1.6;
       font-weight: 400;
-      letter-spacing: .015em;
+      letter-spacing: .01em;
     }
 
     button {
-      margin-top: 38px;
-      padding: 10px 18px;
-      border: 1px solid rgba(255,255,255,.24);
-      border-radius: 999px;
+      margin-top: 32px;
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 50%;
       background: transparent;
-      color: rgba(255,255,255,.72);
-      font: 12px Arial, sans-serif;
-      letter-spacing: .12em;
-      text-transform: uppercase;
+      color: rgba(255,255,255,.75);
+      font-size: 13px;
       cursor: pointer;
-      transition: border-color .25s, color .25s;
+      transition: .25s;
     }
 
     button:hover {
-      border-color: rgba(255,255,255,.65);
-      color: #fff;
+      border-color: rgba(255,255,255,.7);
+      color: white;
     }
 
     @keyframes appear {
@@ -108,12 +111,12 @@
       }
 
       h1 {
-        max-width: 340px;
-        margin: 0 auto;
+        max-width: 320px;
+        font-size: 14px;
       }
 
       button {
-        margin-top: 30px;
+        margin-top: 28px;
       }
     }
   </style>
@@ -124,19 +127,14 @@
   <div class="rain" id="rain" aria-hidden="true"></div>
 
   <main>
-    <h1>Você foi o capítulo mais bonito da minha vida, mas podia ter sido o livro inteiro.</h1>
+    <h1>Você foi o capítulo mais bonito da minha vida, mas podia ter sido o livro todo.</h1>
 
-    <button id="playButton" type="button">
-      Tocar música
+    <button id="playButton" type="button" aria-label="Tocar música">
+      ▶
     </button>
   </main>
 
-  <audio
-    id="song"
-    src="agua-viva.mp3"
-    loop
-    preload="auto">
-  </audio>
+  <audio id="song" src="agua-viva.mp3" loop preload="auto"></audio>
 
   <script>
     // Criar a chuva animada
@@ -165,13 +163,15 @@
       if (song.paused) {
         try {
           await song.play();
-          button.textContent = "Pausar música";
+          button.textContent = "Ⅱ";
+          button.setAttribute("aria-label", "Pausar música");
         } catch (error) {
-          button.textContent = "Tentar novamente";
+          button.textContent = "▶";
         }
       } else {
         song.pause();
-        button.textContent = "Tocar música";
+        button.textContent = "▶";
+        button.setAttribute("aria-label", "Tocar música");
       }
     });
   </script>
