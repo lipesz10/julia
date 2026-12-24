@@ -1,736 +1,180 @@
+
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Para meu amor</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <title></title>
 
-<style>
-body{
-    font-family: Arial, sans-serif;
-    background: radial-gradient(circle at top, #002244, #000814);
-    color:#fff;
-    margin:0;
-    text-align:center;
-    overflow-x:hidden;
-}
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-/* modo noite */
-body.night{
-    background: radial-gradient(circle at top, #001020, #00030a);
-}
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+      background: #000;
+      color: #f3f3f3;
+      font-family: Georgia, "Times New Roman", serif;
+    }
 
-/* estrelas */
-.stars{
-    position:fixed;
-    inset:0;
-    pointer-events:none;
-    z-index:0;
-}
-.star{
-    position:absolute;
-    width:2px;
-    height:2px;
-    background:white;
-    border-radius:50%;
-    animation: fall linear infinite;
-}
-@keyframes fall{
-    from{top:-10px;opacity:1}
-    to{top:110vh;opacity:0}
-}
+    body {
+      min-height: 100svh;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      position: relative;
+    }
 
-/* abertura */
-#welcome{
-    position:fixed;
-    inset:0;
-    background:rgba(0,0,0,.85);
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    z-index:1000;
-    font-size:1.4em;
-    padding:20px;
-    opacity:0;
-    transition:opacity 1s;
-}
+    .rain {
+      position: fixed;
+      inset: -20vh 0 0;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: .36;
+    }
 
-/* container */
-.container{
-    max-width:850px;
-    margin:50px auto;
-    padding:35px;
-    background:linear-gradient(145deg,rgba(255,255,255,.15),rgba(255,255,255,.05));
-    border-radius:18px;
-    box-shadow:0 0 40px rgba(0,0,0,.6);
-    position:relative;
-    z-index:1;
-    backdrop-filter: blur(6px);
-}
+    .drop {
+      position: absolute;
+      top: -15vh;
+      width: 1px;
+      height: 11vh;
+      background: linear-gradient(
+        transparent,
+        rgba(190, 205, 220, .5)
+      );
+      animation: fall linear infinite;
+    }
 
-h1{color:#ffb6c1;font-size:2.5em}
-h2{color:#ffd1dc}
-p{font-size:1.15em;line-height:1.65;margin:18px 0}
+    @keyframes fall {
+      to {
+        transform: translate3d(-5vw, 130vh, 0);
+      }
+    }
 
-.heart{
-    font-size:3.2em;
-    animation:pulse 2s infinite;
-}
-@keyframes pulse{
-    0%,100%{transform:scale(1)}
-    50%{transform:scale(1.18)}
-}
+    main {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      text-align: center;
+      animation: appear 2.2s ease both;
+    }
 
-/* galeria */
-.gallery{
-    display:flex;
-    justify-content:center;
-    flex-wrap:wrap;
-}
-.gallery img{
-    width:160px;
-    height:160px;
-    object-fit:cover;
-    margin:10px;
-    border-radius:15px;
-    cursor:pointer;
-    transition:.35s;
-}
-.gallery img:hover{
-    transform:scale(1.1);
-    box-shadow:0 0 25px rgba(255,255,255,.45);
-}
+    h1 {
+      margin: 0;
+      font-size: clamp(1.65rem, 5.5vw, 3.2rem);
+      line-height: 1.35;
+      font-weight: 400;
+      letter-spacing: .015em;
+    }
 
-/* lightbox */
-.lightbox{
-    position:fixed;
-    inset:0;
-    background:rgba(0,0,0,.9);
-    display:none;
-    justify-content:center;
-    align-items:center;
-    z-index:999;
-}
-.lightbox img{
-    max-width:90%;
-    max-height:90%;
-    border-radius:18px;
-}
+    button {
+      margin-top: 38px;
+      padding: 10px 18px;
+      border: 1px solid rgba(255,255,255,.24);
+      border-radius: 999px;
+      background: transparent;
+      color: rgba(255,255,255,.72);
+      font: 12px Arial, sans-serif;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color .25s, color .25s;
+    }
 
-/* áudio */
-.audio-box{
-    margin-top:30px;
-    padding:20px;
-    background:rgba(255,255,255,.1);
-    border-radius:15px;
-}
+    button:hover {
+      border-color: rgba(255,255,255,.65);
+      color: #fff;
+    }
 
-/* coração clicável */
-#heart-btn{
-    font-size:3.5em;
-    cursor:pointer;
-    animation:pulse 1.5s infinite;
-    user-select:none;
-}
-#heart-btn.broken{
-    animation: shake .3s infinite;
-}
-@keyframes shake{
-    0%{transform:translateX(0)}
-    25%{transform:translateX(-3px)}
-    50%{transform:translateX(3px)}
-    75%{transform:translateX(-3px)}
-    100%{transform:translateX(0)}
-}
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
 
-/* corações subindo */
-.click-heart{
-    position:fixed;
-    font-size:22px;
-    animation: floatUp 2s ease forwards;
-    pointer-events:none;
-}
-@keyframes floatUp{
-    from{opacity:1; transform:translateY(0)}
-    to{opacity:0; transform:translateY(-80px)}
-}
+    @media (max-width: 480px) {
+      body {
+        padding: 24px;
+      }
 
-.hidden{display:none}
-.reveal{display:block;margin-top:20px}
+      h1 {
+        max-width: 340px;
+        margin: 0 auto;
+      }
 
-/* mobile */
-@media(max-width:600px){
-    .container{margin:20px 12px;padding:22px}
-    h1{font-size:2em}
-    .gallery img{width:45%;height:140px}
-}
-</style>
+      button {
+        margin-top: 30px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<div id="welcome">fiz isso pra vc gordinha ❤️</div>
-<div class="stars" id="stars"></div>
+  <div class="rain" id="rain" aria-hidden="true"></div>
 
-<div class="container">
-<h1>pra minha mulher que é 99% minha</h1>
-<div class="heart">❤️</div>
+  <main>
+    <h1>Você foi o capítulo mais bonito da minha vida, mas podia ter sido o livro inteiro.</h1>
 
-<!-- SEUS TEXTOS (INTACTOS) -->
-<p>
-Princesa, você se tornou a pessoa que eu mais quero na minha vida, eu te amo muito mesmo,
-eu não me canso nunca de você, mesmo quando você nem ta merecendo, desde que a gente começou
-a conversar minha vida melhorou demais, parece que você trouxe sorte pra mim e eu torço muito
-pra que eu também tenha levado a msm sorte pra sua vida, eu nao consigo mais me imaginar sem vc, 
-todos os meus planos voce ta no meio, e eu espero q todos eles se tornem realidade logo
-</p>
+    <button id="playButton" type="button">
+      Tocar música
+    </button>
+  </main>
 
-<p>
-Júlia, você é a pessoa mais incrível que eu já conheci. sua beleza, sua inteligência um pouco
-questionável, seu humor, tudo em você me ganhou por inteiro. Eu te amo mais do que palavras
-podem expressar. Obrigado por ter me escolhido pra ficar ao meu lado, por me fazer feliz e por
-ser vc bb, eu espero muito q nesse ano nós dois consigamos ser mt mais felizes juntos do q nós temos 
-planejado, eu amo cada centimetro seu, sua personalidade sua risada, tudo.
-Mt obrigado por estar do meu lado nesses ultimos meses amor, vc n sabe o qnt vc melhorou eles
-</p>
+  <audio
+    id="song"
+    src="agua-viva.mp3"
+    loop
+    preload="auto">
+  </audio>
 
-<p>
-Esse site é um presentinho besta para você, uma forma de sempre que vc esquecer que eu te amo,
-volta aqui e lembra do tanto você significa para mim.
-</p>
+  <script>
+    // Criar a chuva animada
+    const rain = document.getElementById("rain");
 
-<p>
-Eu quis fazer isso aqui porque às vezes sinto q n consigo me expressar direito, 
-ent queria tentar deixar de alguma forma mais clara o quanto eu te amo
-</p>
+    for (let i = 0; i < 48; i++) {
+      const drop = document.createElement("span");
 
-<h2>motivos do pq eu te amo 💖</h2>
-<ul style="text-align:left;max-width:620px;margin:auto">
-<li>seu sorriso é perfeito parece até uma modelo</li>
-<li>o jeito q você ri das minhas piadas idiotas e muitas vzs ofensivas</li>
-<li>seu jeito unico e independente, sua personalidade forte que sempre me ganha</li>
-<li>como você me faz sentir especial, mesmo nos dias ruins e mesmo quando vc n ta bem</li>
-<li>o seu corpo astral que sempre faz meu coração bater mais rapido</li>
-<li>seu cabelo tao lindo e unico q nao é loiro</li>
-<li>seu olhinhos perfeitos e brilhantes q sempre me desestabiliza</li>
-<li>o seu humor que sempre me pega de surpresa</li>
-</ul>
+      drop.className = "drop";
+      drop.style.left = Math.random() * 100 + "vw";
+      drop.style.animationDuration =
+        (1.1 + Math.random() * 1.5) + "s";
+      drop.style.animationDelay =
+        (-Math.random() * 3) + "s";
+      drop.style.opacity =
+        (0.18 + Math.random() * 0.5).toString();
 
-<h2>Nossas poucas fotos 📸</h2>
-<div class="gallery">
-<img src="nos.jpeg" onclick="openLightbox(this)">
-<img src="juu.jpeg" onclick="openLightbox(this)">
-<img src="jjj.jpeg" onclick="openLightbox(this)">
-<img src="julia4.jpeg" onclick="openLightbox(this)">
-<img src="julia5.jpeg" onclick="openLightbox(this)">
-<img src="julia7.jpeg" onclick="openLightbox(this)">
-<img src="julia8.jpeg" onclick="openLightbox(this)">
-<img src="julia9.jpeg" onclick="openLightbox(this)">
-<img src="julia10.jpeg" onclick="openLightbox(this)">
-<img src="julia11.jpeg" onclick="openLightbox(this)">
-<img src="julia12.jpeg" onclick="openLightbox(this)">
-<img src="juju.jpeg" id="easter" onclick="openLightbox(this)">
-</div>
-
-<p>
-Mor parece que cada dia que passa eu me apaixono mais e mais, e por mim tudo bem pq eu nao canso de descobrir coisas novas suas todos os dias,
-eu amo tanto ficar só te adimirando em silêncio pq vc é tao voce sb? Eu fico mto feliz q vc tenha se dado tao bem com a minha familia e com
-todos os meus amigos tambem, quero vc na minha vida pra sempre meu bbzinho
-</p>
-<p>
-Toda vez q a gente se separa nem q sejam só por 2 dias ou até por algumas horas só eu ja fico triste,
-vc n sabe o qnt vc significa pra mim e o tanto que eu te amo, vc é perfeita e ja virou a pessoa mais importante na minha vida
-e que nao importa o que vier eu vou sempre te escolher pra sempre.
-</p>
-<p>
-Vida pra mim n importa seu humor ou se vc ta cansada suada estressada, eu te amo de todos os jeitos, amo todas as suas personalidades até a francesa,
-vc me diverte dms e toda vez q eu te vejo ja melhora meu dia disparado, agr eu comecei a ficar dependente e qnd eu fico longe de vc eu mucho ent pd parar
-de sair de perto blz?
-</p>
-<p>
-    Voce além de amor da minha vida também é minha melhor amiga e com certeza a melhor escolha q eu ja fiz foi ter começado a conversar com vc,
-    eu te amo mto mais do q vc imagina, e sim é 100000x mais do q vc me ama, passaria hrs e hrs só escrevendo tudo que eu gosto em vc mas vc tem coisa melhor pra 
-    fzr tbm, eu acho q tbm n agradeci pelos presentes do meu aniversário, eu amei muito amor, melhor presente q eu recebi foram os seus, amei todos os papelzinhos e dia sim dia 
-    não eu abro e leio todos, amo falar pra todo mundo o quanto eu sou sortudo e amo ver todo mundo concordando pois eu sei que eu escolhi A mulher perfeita.
-</p>
-
-<div class="audio-box">
-<h3>musiquinhas 🎶</h3>
-<audio id="music" controls style="width:100%"></audio>
-</div>
-
-<div id="heart-btn" onclick="revealMessage()">❤️</div>
-<p style="opacity:.7">clica no coração varias vezes</p>
-
-<div id="surprise" class="hidden">
-<p id="surprise-text"></p>
-</div>
-
-<p style="margin-top:40px"><strong>Com mt amor,<br>yago ❤️</strong></p>
-</div>
-
-<div class="lightbox" id="lightbox" onclick="closeLightbox()">
-<img id="lightbox-img">
-</div>
-
-<audio id="heartbeat" loop>
-<source src="heartbeat.mp3" type="audio/mpeg">
-</audio>
-
-<script>
-/* abertura */
-const welcome=document.getElementById("welcome")
-setTimeout(()=>welcome.style.opacity=1,300)
-setTimeout(()=>welcome.style.opacity=0,3500)
-setTimeout(()=>welcome.style.display="none",4500)
-
-/* estrelas */
-const stars=document.getElementById("stars")
-for(let i=0;i<80;i++){
-    const s=document.createElement("div")
-    s.className="star"
-    s.style.left=Math.random()*100+"%"
-    s.style.animationDuration=5+Math.random()*6+"s"
-    s.style.animationDelay=Math.random()*5+"s"
-    stars.appendChild(s)
-}
-
-/* playlist */
-const playlist=["tevivo.mp3","afrodite.mp3","virus.mp3","saturno.mp3"]
-let current=0
-const player=document.getElementById("music")
-player.src=playlist[current]
-player.onended=()=>{
-    current=(current+1)%playlist.length
-    player.src=playlist[current]
-    player.play()
-}
-
-/* coração + mensagens */
-const messages=[
-"Eu amo cada centimetro de vc, te amo muito gordinha 💕",
-"Você é a melhor coisa que já aconteceu na minha vida, n trocaria por nada",
-"Mesmo quando ta tudo dando errado, você consegue me fazer mt feliz",
-"Se eu pudesse fazer tudo de novo, eu ia atras de vc bem antes",
-"Sou todo seu pra sempre amor, e nao tem nada q mude isso",
-]
-let clicks=0,index=0
-const secretClicks=31
-let timeout
-const beat=document.getElementById("heartbeat")
-    beat.volume = 0.05
-
-
-function revealMessage(){
-    const heart = document.getElementById("heart-btn")
-
-    // reconstrói ao voltar a clicar
-    heart.innerText = "❤️"
-    heart.classList.remove("broken")
-
-    const text=document.getElementById("surprise-text")
-    document.getElementById("surprise").classList.add("reveal")
-
-    if(beat.paused) beat.play().catch(()=>{})
-
-    clearTimeout(timeout)
-    clicks++
-
-    if(clicks===secretClicks){
-        text.innerHTML="<strong>31 cliques, nossas idades somadas e você chegou até aqui 💕 eu te amo demais amor, quero viver minha vida do seu lado até quando der, quero ver esses olhinhos logo amor, to com sdd.</strong>"
-        return
+      rain.appendChild(drop);
     }
 
-    text.innerHTML="<strong>"+messages[index]+"</strong>"
-    index=(index+1)%messages.length
+    // Controle da música
+    const song = document.getElementById("song");
+    const button = document.getElementById("playButton");
 
-    timeout=setTimeout(()=>{
-        const h=document.getElementById("heart-btn")
-        h.innerText="💔"
-        h.classList.add("broken")
-    },5000)
-}
-
-/* corações subindo */
-document.addEventListener("click",e=>{
-    const h=document.createElement("div")
-    h.className="click-heart"
-    h.innerText="❤️"
-    h.style.left=e.clientX+"px"
-    h.style.top=e.clientY+"px"
-    document.body.appendChild(h)
-    setTimeout(()=>h.remove(),2000)
-})
-
-/* lightbox */
-function openLightbox(img){
-    document.getElementById("lightbox-img").src=img.src
-    document.getElementById("lightbox").style.display="flex"
-}
-function closeLightbox(){
-    document.getElementById("lightbox").style.display="none"
-}
-    /* segredo da imagem */
-const easter = document.getElementById("easter")
-
-easter.addEventListener("click", (e) => {
-    e.stopPropagation() // não interfere no lightbox
-    alert("tbm to com saudade vida ❤️")
-})
-   
-
-/* =========================
-   MODO DIA/NOITE
-========================= */
-const toggleBtn = document.createElement("button")
-toggleBtn.innerText = "🌙"
-toggleBtn.style.position = "fixed"
-toggleBtn.style.top = "15px"
-toggleBtn.style.right = "15px"
-toggleBtn.style.zIndex = "2000"
-toggleBtn.style.padding = "10px"
-toggleBtn.style.borderRadius = "10px"
-toggleBtn.style.border = "none"
-toggleBtn.style.cursor = "pointer"
-document.body.appendChild(toggleBtn)
-
-toggleBtn.onclick = () => {
-    document.body.classList.toggle("night")
-}
-
-/* =========================
-   CONTADOR DE TEMPO JUNTOS
-========================= */
-const startDate = new Date("2025-06-09") // MUDA AQUI
-const timer = document.createElement("p")
-timer.style.opacity = "0.7"
-document.querySelector(".container").appendChild(timer)
-
-setInterval(()=>{
-    const now = new Date()
-    const diff = now - startDate
-
-    const days = Math.floor(diff / (1000*60*60*24))
-    timer.innerText = `💞 juntos há ${days} dias`
-},1000)
-
-/* =========================
-   MENSAGEM ALEATÓRIA
-========================= */
-const randomBtn = document.createElement("button")
-randomBtn.innerText = "💌 mensagem surpresa"
-randomBtn.style.marginTop = "20px"
-randomBtn.style.padding = "10px"
-randomBtn.style.borderRadius = "10px"
-randomBtn.style.border = "none"
-randomBtn.style.cursor = "pointer"
-
-document.querySelector(".container").appendChild(randomBtn)
-
-randomBtn.onclick = () => {
-    const msg = messages[Math.floor(Math.random()*messages.length)]
-    alert(msg)
-}
-
-/* =========================
-   CONTADOR DE CLIQUES
-========================= */
-const counter = document.createElement("p")
-counter.style.opacity = "0.6"
-document.querySelector(".container").appendChild(counter)
-
-function updateCounter(){
-    counter.innerText = `❤️ cliques: ${clicks}`
-}
-
-/* =========================
-   FOGOS DE ARTIFÍCIO
-========================= */
-function fireworks(){
-    for(let i=0;i<30;i++){
-        const f = document.createElement("div")
-        f.innerText = "✨"
-        f.style.position="fixed"
-        f.style.left = Math.random()*100+"%"
-        f.style.top = Math.random()*100+"%"
-        f.style.fontSize="20px"
-        document.body.appendChild(f)
-
-        setTimeout(()=>f.remove(),1500)
-    }
-}
-
-/* =========================
-   CURSOR COM RASTRO
-========================= */
-document.addEventListener("mousemove", e=>{
-    const dot = document.createElement("div")
-    dot.style.position="fixed"
-    dot.style.left=e.clientX+"px"
-    dot.style.top=e.clientY+"px"
-    dot.style.width="5px"
-    dot.style.height="5px"
-    dot.style.background="white"
-    dot.style.borderRadius="50%"
-    dot.style.pointerEvents="none"
-    document.body.appendChild(dot)
-
-    setTimeout(()=>dot.remove(),500)
-})
-
-/* =========================
-   FRASES AUTOMÁTICAS
-========================= */
-setInterval(()=>{
-    const msg = document.createElement("div")
-    msg.innerText = "❤️"
-    msg.style.position="fixed"
-    msg.style.left=Math.random()*100+"%"
-    msg.style.top="100%"
-    msg.style.fontSize="20px"
-    msg.style.opacity="0.5"
-    msg.style.animation="floatUp 3s linear"
-
-    document.body.appendChild(msg)
-    setTimeout(()=>msg.remove(),3000)
-},1500)
-
-/* =========================
-   MELHORIA NO HEART CLICK
-========================= */
-const oldReveal = revealMessage
-revealMessage = function(){
-    oldReveal()
-    updateCounter()
-
-    // vibração (celular)
-    if(navigator.vibrate) navigator.vibrate(50)
-
-    // corações aleatórios
-    const hearts = ["❤️","💖","💘","💕","💞"]
-    const h = document.createElement("div")
-    h.innerText = hearts[Math.floor(Math.random()*hearts.length)]
-    h.className="click-heart"
-    h.style.left = Math.random()*100+"%"
-    h.style.top = Math.random()*100+"%"
-    document.body.appendChild(h)
-    setTimeout(()=>h.remove(),2000)
-
-    if(clicks === secretClicks){
-        fireworks()
-    }
-}
-
-/* =========================
-   ANIMAÇÃO RESPIRAÇÃO
-========================= */
-document.querySelector(".container").animate([
-    {transform:"scale(1)"},
-    {transform:"scale(1.01)"},
-    {transform:"scale(1)"}
-],{
-    duration:4000,
-    iterations:Infinity
-})
-
-/* =========================
-   AUTO PLAY SUAVE
-========================= */
-player.volume = 0
-setTimeout(()=>{
-    player.volume = 1
-},2000)
-
-function huntHeart(){
-
-    const overlay = document.createElement("div")
-    overlay.style.position = "fixed"
-    overlay.style.inset = "0"
-    overlay.style.zIndex = "9999"
-    overlay.style.pointerEvents = "auto"
-
-    document.body.appendChild(overlay)
-
-    const total = 8
-    let correct = Math.floor(Math.random()*total)
-
-    for(let i=0;i<total;i++){
-        const h = document.createElement("div")
-        h.innerText = "❤️"
-        h.style.position="absolute"
-        h.style.left=Math.random()*90+"%"
-        h.style.top=Math.random()*90+"%"
-        h.style.fontSize="35px"
-        h.style.cursor="pointer"
-
-        h.onclick = ()=>{
-            if(i===correct){
-                alert("parabens bem💕 sempre certeira né")
-                overlay.remove()
-            }else{
-                h.innerText="💔"
-            }
+    button.addEventListener("click", async () => {
+      if (song.paused) {
+        try {
+          await song.play();
+          button.textContent = "Pausar música";
+        } catch (error) {
+          button.textContent = "Tentar novamente";
         }
-
-        overlay.appendChild(h)
-    }
-}
-function puzzleGame(){
-
-    const size = parseInt(prompt("dificuldade? (3-8)") || 6)
-    const total = size * size
-
-    const overlay = document.createElement("div")
-    overlay.style.position="fixed"
-    overlay.style.inset="0"
-    overlay.style.background="#000"
-    overlay.style.display="flex"
-    overlay.style.flexDirection="column"
-    overlay.style.zIndex="9999"
-
-    document.body.appendChild(overlay)
-
-    // topo (timer + sair)
-    const topBar = document.createElement("div")
-    topBar.style.display="flex"
-    topBar.style.justifyContent="space-between"
-    topBar.style.padding="10px"
-    topBar.style.color="white"
-
-    const timer = document.createElement("span")
-    const exit = document.createElement("button")
-    exit.innerText = "sair ❌"
-
-    topBar.appendChild(timer)
-    topBar.appendChild(exit)
-    overlay.appendChild(topBar)
-
-    // grid
-    const grid = document.createElement("div")
-    grid.style.flex="1"
-    grid.style.display="grid"
-    grid.style.gridTemplateColumns=`repeat(${size},1fr)`
-    grid.style.gridTemplateRows=`repeat(${size},1fr)`
-
-    overlay.appendChild(grid)
-
-    let order = [...Array(total).keys()]
-
-    do {
-        order.sort(()=>Math.random()-0.5)
-    } while(order.every((v,i)=>v===i))
-
-    let selectedIndex = null
-
-    order.forEach((n,i)=>{
-        const p = document.createElement("div")
-        p.style.border="1px solid white"
-        p.style.backgroundImage="url(quebra.jpeg)"
-        p.style.cursor="pointer"
-
-        updatePiece(p, n)
-
-        p.onclick = ()=>{
-            if(selectedIndex === null){
-                selectedIndex = i
-                p.style.outline="2px solid red"
-            }else{
-                [order[i], order[selectedIndex]] = [order[selectedIndex], order[i]]
-                updateAll()
-                selectedIndex = null
-                checkWin()
-            }
-        }
-
-        grid.appendChild(p)
-    })
-
-    function updatePiece(piece, n){
-        const x = n % size
-        const y = Math.floor(n / size)
-
-        piece.style.backgroundSize = `${size*100}% ${size*100}%`
-        piece.style.backgroundPosition = `${(x/(size-1))*100}% ${(y/(size-1))*100}%`
-    }
-
-    function updateAll(){
-        grid.childNodes.forEach((p,i)=>{
-            p.style.outline="none"
-            updatePiece(p, order[i])
-        })
-    }
-
-    // ⏱️ TIMER (corrigido)
-    let seconds = 0
-    const interval = setInterval(()=>{
-        seconds++
-        timer.innerText = `⏱️ ${seconds}s`
-    },1000)
-
-    // botão sair (corrigido)
-    exit.onclick = ()=>{
-        clearInterval(interval)
-        overlay.remove()
-    }
-
-    function checkWin(){
-        if(order.every((v,i)=>v===i)){
-            setTimeout(()=>{
-                clearInterval(interval) // importante
-                alert(`vc montou a gente 💖 em ${seconds}s`)
-                overlay.remove()
-            },300)
-        }
-    }
-}
-    function loveWheel(){
-    const options = [
-        "me manda áudio",
-        "fala q me ama",
-        "me manda foto de agr",
-        "manda uma foto nossa q eu n tenha",
-        "vem pra ca",
-        "manda uma foto sua toda linda"
-    ]
-
-    const result = options[Math.floor(Math.random()*options.length)]
-    alert("🎡 caiu em:\n"+result)
-}
-
-document.addEventListener("keydown", (e)=>{
-    if(e.key==="j"){
-        alert("J de Júlia ❤️")
-    }
-})
-
-
-    function loveTest(){
-    let percent = Math.floor(Math.random()*101)
-
-    if(percent < 80) percent = 100
-
-    alert("💖 compatibilidade:\n"+percent+"%\n(obvio q é 100% né gordinha)")
-}
-     const gameBox = document.createElement("div")
-gameBox.style.marginTop = "30px"
-
-gameBox.innerHTML = `
-<h3>🎮 joguinhos</h3>
-<button onclick="huntHeart()">❤️ caça coração</button>
-<button onclick="puzzleGame()">🧩 quebra cabeça</button>
-<button onclick="loveWheel()">🎲 roleta</button>
-<button onclick="loveTest()">💯 teste amor</button>
-`
-
-document.querySelector(".container").appendChild(gameBox)
-    
-</script>
-
-
+      } else {
+        song.pause();
+        button.textContent = "Tocar música";
+      }
+    });
+  </script>
 
 </body>
 </html>
-
-
-
-
