@@ -32,27 +32,28 @@
 
     .rain {
       position: fixed;
-      inset: -20vh 0 0;
+      inset: 0;
       pointer-events: none;
       overflow: hidden;
-      opacity: .035;
+      opacity: 1;
     }
 
     .drop {
       position: absolute;
       top: -15vh;
       width: 1px;
-      height: 6vh;
+      height: 7vh;
       background: linear-gradient(
         transparent,
-        rgba(190, 205, 220, .18)
+        rgba(190, 205, 220, .32),
+        transparent
       );
       animation: fall linear infinite;
     }
 
     @keyframes fall {
       to {
-        transform: translate3d(-2vw, 130vh, 0);
+        transform: translate3d(-2vw, 120vh, 0);
       }
     }
 
@@ -83,7 +84,7 @@
       border: 1px solid rgba(255,255,255,.14);
       border-radius: 50%;
       background: transparent;
-      color: rgba(255,255,255,.45);
+      color: rgba(255,255,255,.55);
       font-size: 11px;
       cursor: pointer;
       transition: .3s;
@@ -137,23 +138,25 @@
   <audio id="song" src="agua-viva.mp3" loop preload="auto"></audio>
 
   <script>
-    // Chuva quase imperceptível
+    // Chuva suave, mas visível
     const rain = document.getElementById("rain");
 
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < 38; i++) {
       const drop = document.createElement("span");
 
       drop.className = "drop";
       drop.style.left = Math.random() * 100 + "vw";
       drop.style.animationDuration =
-        (4 + Math.random() * 4) + "s";
+        (2.5 + Math.random() * 3) + "s";
       drop.style.animationDelay =
-        (-Math.random() * 8) + "s";
+        (-Math.random() * 5) + "s";
+      drop.style.opacity =
+        (0.35 + Math.random() * 0.4).toString();
 
       rain.appendChild(drop);
     }
 
-    // Música
+    // Controle da música
     const song = document.getElementById("song");
     const button = document.getElementById("playButton");
 
